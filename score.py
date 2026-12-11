@@ -137,11 +137,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Validate candidate output files and generate the fixed December chart."
     )
-    parser.add_argument("--predictions", required=True, help="CSV with load_id,predicted_rate")
+    parser.add_argument("--predictions", required=True, help="CSV with load_id,predicted_rate", default="validation_predictions.csv")
     parser.add_argument(
         "--december-predictions",
         required=True,
         help="Completed data/december_chart_inputs.csv",
+        default="data/december_chart_inputs.csv"
     )
     parser.add_argument("--output-dir", default="scorer_results")
     args = parser.parse_args()
